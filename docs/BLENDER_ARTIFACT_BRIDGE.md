@@ -45,7 +45,7 @@ The installer is user-scoped and create/replace-only under
 extraction and links `$HOME/.local/bin/blender`. `BLENDER_INSTALL_ROOT` and
 `BLENDER_BIN_DIR` may be set for another user-owned destination.
 
-## Qualification smoke
+## Render and GLB qualification smoke
 
 ```bash
 BLENDER_SMOKE_OUT=/absolute/output \
@@ -56,5 +56,22 @@ BLENDER_SMOKE_OUT=/absolute/output \
 The smoke creates an original clay-like scene, renders bounded Eevee and Cycles
 CPU images, saves a `.blend`, exports a GLB, imports that GLB into a clean scene
 and writes `receipt.json` with source version, hashes and observed timings.
-This proves the local Blender runtime and GLB pipeline. It does not prove
-RealityKit, USDZ, physical-device performance or artistic parity with ClayKit.
+
+## OpenUSD and ARKit USDZ qualification smoke
+
+Blender 5.2.5 LTS includes OpenUSD Python bindings. The second smoke exports the
+qualified `.blend` to USDC, packages it with
+`pxr.UsdUtils.CreateNewARKitUsdzPackage`, opens the generated USDZ stage and
+records its default prim, complete prim inventory and content hashes.
+
+```bash
+BLENDER_SMOKE_BLEND=/absolute/output/clay-smoke.blend \
+BLENDER_USDZ_OUT=/absolute/usdz-output \
+  $HOME/.local/bin/blender --background --factory-startup \
+  --python scripts/blender_usdz_smoke.py
+```
+
+These smokes prove the local Blender, GLB, OpenUSD and ARKit USDZ production
+paths. They do not prove that the result renders correctly in RealityKit, meets
+physical-device performance targets, preserves every authored animation or
+matches ClayKit's artistic reference. Those remain native consumer gates.
