@@ -1,0 +1,42 @@
+name: Blender Linux artifact bridge
+
+# Public, source-bound transfer of the official Blender Linux archive.
+# No private ClayKit payload, secrets, source, renders or credentials are used.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BLENDER_VERSION: "5.2.5"
+      BLENDER_ARCHIVE: blender-5.2.5-linux-x64.tar.xz
+      BLENDER_SHA256: 6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204
+    steps:
+      - name: Download and verify official Blender archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://download.blender.org/release/Blender5.2/${BLENDER_ARCHIVE}"
+          curl --fail --location --retry 4 --retry-all-errors \
+            --connect-timeout 20 --output "$BLENDER_ARCHIVE" "$url"
+          echo "$BLENDER_SHA256  $BLENDER_ARCHIVE" | sha256sum --check --strict
+          test "$(stat --format=%s "$BLENDER_ARCHIVE")" -eq 384243164
+          printf '{"schema":"clay.blender-artifact/v1","version":"%s","archive":"%s","bytes":384243164,"sha256":"%s","source":"%s"}\n' \
+            "$BLENDER_VERSION" "$BLENDER_ARCHIVE" "$BLENDER_SHA256" "$url" > receipt.json
+
+      - name: Upload verified Blender archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-${{ env.BLENDER_VERSION }}-linux-x64
+          path: |
+            ${{ env.BLENDER_ARCHIVE }}
+            receipt.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
