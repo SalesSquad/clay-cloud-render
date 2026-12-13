@@ -1,0 +1,27 @@
+{
+  "schema": "agents.capabilities/v1",
+  "capabilities": [
+    {
+      "id": "clay-cloud-render.synthetic-blender-smoke",
+      "summary": "Render and reimport a synthetic Blender scene through the original smoke script.",
+      "module": "scripts/blender_smoke.py",
+      "operation": "Use only the admitted Blender binary and disposable output. Source checks are not a render receipt.",
+      "evidence": [
+        "docs/BLENDER_ARTIFACT_BRIDGE.md"
+      ],
+      "accepts": [],
+      "produces": []
+    },
+    {
+      "id": "clay-cloud-render.synthetic-usdz-smoke",
+      "summary": "Validate local USDZ package generation from the designated synthetic Blend input.",
+      "module": "scripts/blender_usdz_smoke.py",
+      "operation": "Use original Blender/USD bindings and test input only; no native consumer or workflow dispatch.",
+      "evidence": [
+        "docs/BLENDER_ARTIFACT_BRIDGE.md"
+      ],
+      "accepts": [],
+      "produces": []
+    }
+  ]
+}
