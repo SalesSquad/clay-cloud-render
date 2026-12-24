@@ -5,7 +5,7 @@
       "id": "clay-cloud-render.synthetic-blender-smoke",
       "summary": "Render and reimport a synthetic Blender scene through the original smoke script.",
       "module": "scripts/blender_smoke.py",
-      "operation": "Use only the admitted Blender binary and disposable output. Source checks are not a render receipt. Command: python3 -m unittest discover -s scripts -p 'blender_smoke.py'.",
+      "operation": "Needs a real Blender 5.2 and a disposable output folder (BLENDER_SMOKE_OUT); not part of the Linux check. Run: blender --background --factory-startup --python scripts/blender_smoke.py",
       "evidence": [
         "docs/BLENDER_ARTIFACT_BRIDGE.md"
       ],
@@ -16,7 +16,7 @@
       "id": "clay-cloud-render.synthetic-usdz-smoke",
       "summary": "Validate local USDZ package generation from the designated synthetic Blend input.",
       "module": "scripts/blender_usdz_smoke.py",
-      "operation": "Use original Blender/USD bindings and test input only; no native consumer or workflow dispatch. Command: python3 scripts/blender_usdz_smoke.py.",
+      "operation": "Needs Blender with its OpenUSD bindings and the .blend from the first smoke (BLENDER_SMOKE_BLEND, BLENDER_USDZ_OUT). Run: blender --background --factory-startup --python scripts/blender_usdz_smoke.py",
       "evidence": [
         "docs/BLENDER_ARTIFACT_BRIDGE.md"
       ],
