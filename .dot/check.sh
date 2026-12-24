@@ -2,7 +2,7 @@
 # Run from the repository root.
 set -e
 head -c 8 clay-payload.tar.gz.enc | grep -q "^Salted__"
-if git ls-files | grep -Ei "\.(blend|png|glb|zip|html|tar\.gz)$|key$"; then echo "a plaintext asset or key file is tracked" >&2; exit 1; fi
+if git ls-files | grep -Ei "\.(blend[0-9]*|png|jpe?g|webp|gif|bmp|tiff?|exr|hdr|psd|glb|gltf|fbx|obj|mtl|stl|ply|usd[acz]?|abc|mp4|mov|mkv|webm|wav|mp3|zip|7z|rar|tar|gz|tgz|xz|zst|html|pem|key)$|key$"; then echo "a plaintext asset or key file is tracked" >&2; exit 1; fi
 bash -n scripts/install_blender_linux.sh
 python3 -c 'import ast,glob; [ast.parse(open(f).read(),f) for f in glob.glob("scripts/*.py")]'
 h=$(sed -n "s/^EXPECTED=//p" scripts/install_blender_linux.sh)

@@ -10,9 +10,10 @@ or the key. It also carries a fixed Blender Linux download bridge and two Blende
 bash .dot/check.sh
 ```
 
-From the root, a second or so. It verifies that the payload is still ciphertext, that no plaintext asset or key file is tracked,
-that the Python scripts and workflow shell blocks parse, and that the Blender archive hash agrees between the installer, the
-bridge workflow and its document. It renders nothing: the smoke scripts need Blender.
+From the root, a second or so. It verifies that the payload is still ciphertext, that no tracked file is named like an
+image, model, video, sound, archive, page or key (kit source in `.py` is for you to notice), that the Python scripts and
+workflow shell blocks parse, and that the Blender archive hash agrees between the installer, the bridge workflow and its
+document. It renders nothing: the smoke scripts need Blender.
 
 ## Where things are
 
